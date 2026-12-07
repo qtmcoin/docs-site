@@ -59,6 +59,11 @@ const config = {
             label: 'Documentation',
           },
           {
+            href: 'https://qtmcoin.github.io/qtmcoin-explorer/',
+            label: 'Explorer',
+            position: 'left',
+          },
+          {
             type: 'html',
             position: 'right',
             value: '<span class="navbar-status"><span class="navbar-status-dot"></span><span class="navbar-status-text">Devnet Live</span></span>',
@@ -103,6 +108,7 @@ const config = {
             title: 'More',
             items: [
               { label: 'Website', href: 'https://www.qtmcoin.com' },
+              { label: 'Block Explorer', href: 'https://qtmcoin.github.io/qtmcoin-explorer/' },
               { label: 'Contributing', to: '/docs/contributing' },
             ],
           },
