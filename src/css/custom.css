@@ -905,3 +905,150 @@
   background: rgba(0, 229, 160, 0.12);
   border-color: rgba(0, 229, 160, 0.3);
 }
+
+/* ═══════════════════════════
+   HERO STAY UPDATED LINK
+   ═══════════════════════════ */
+.hero-stay-updated {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.15em;
+  color: #667788;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-stay-updated:hover {
+  color: #00e5a0;
+  text-decoration: none;
+}
+
+/* ═══════════════════════════
+   SUBSCRIBE SECTION
+   ═══════════════════════════ */
+.subscribe-section {
+  padding: 5rem 2rem 6rem;
+  background: linear-gradient(180deg, #060b18 0%, #0a1225 50%, #060b18 100%);
+  position: relative;
+}
+
+.subscribe-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 10%, rgba(0, 229, 160, 0.06) 50%, transparent 90%);
+}
+
+.subscribe-inner {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.subscribe-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: #00e5a0;
+  opacity: 0.4;
+  margin-bottom: 1rem;
+}
+
+.subscribe-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #ddeeff;
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+}
+
+.subscribe-desc {
+  font-size: 0.85rem;
+  color: #667788;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+}
+
+.subscribe-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.subscribe-input-wrap {
+  display: flex;
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid #1a2a3a;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(10, 20, 40, 0.5);
+  transition: border-color 0.3s ease;
+}
+
+.subscribe-input-wrap:focus-within {
+  border-color: rgba(0, 229, 160, 0.4);
+  box-shadow: 0 0 20px rgba(0, 229, 160, 0.06);
+}
+
+.subscribe-input {
+  flex: 1;
+  padding: 0.85rem 1.2rem;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ddeeff;
+  font-size: 0.85rem;
+  font-family: inherit;
+  letter-spacing: 0.02em;
+}
+
+.subscribe-input::placeholder {
+  color: #334455;
+}
+
+.subscribe-input:disabled {
+  opacity: 0.5;
+}
+
+.subscribe-btn {
+  padding: 0.85rem 1.6rem;
+  background: linear-gradient(135deg, #00e5a0 0%, #00c8ff 100%);
+  color: #060b18;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.subscribe-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.subscribe-btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.subscribe-success {
+  font-size: 0.72rem;
+  color: #00e5a0;
+  margin-top: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.subscribe-error {
+  font-size: 0.72rem;
+  color: #ff6b6b;
+  margin-top: 0.75rem;
+  letter-spacing: 0.05em;
+}

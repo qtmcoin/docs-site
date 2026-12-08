@@ -5,31 +5,31 @@ import Link from '@docusaurus/Link';
 const features = [
   {
     num: '01',
+    title: 'Start Mining',
+    description: 'CPU-only mining. No special hardware required. Any modern computer earns QTM.',
+    link: '/docs/getting-started/mining',
+    audience: 'Miner',
+  },
+  {
+    num: '02',
+    title: 'Get a Wallet',
+    description: 'Download the desktop wallet to store, send, and receive QTM. Cross-platform.',
+    link: 'https://github.com/qtmcoin/qtmcoin-wallet',
+    audience: 'Everyone',
+  },
+  {
+    num: '03',
     title: 'Build from Source',
     description: 'Clone, compile, and run qtmcoin with Rust nightly. Linux, macOS, Windows.',
     link: '/docs/getting-started/build',
     audience: 'Developer',
   },
   {
-    num: '02',
+    num: '04',
     title: 'Run a Node',
     description: 'Start a local dev node or connect to mainnet. JSON-RPC on port 9944.',
     link: '/docs/getting-started/run-a-node',
     audience: 'Operator',
-  },
-  {
-    num: '03',
-    title: 'Start Mining',
-    description: 'CPU-only mining. No special hardware required. Configure threads and coinbase.',
-    link: '/docs/getting-started/mining',
-    audience: 'Miner',
-  },
-  {
-    num: '04',
-    title: 'Contributing',
-    description: 'Open source from day one. Code style, PR guidelines, and issue triage.',
-    link: '/docs/contributing',
-    audience: 'Community',
   },
 ];
 
@@ -83,13 +83,14 @@ function Hero() {
         CPU-mined. Fair launch. Zero lattice dependency.
       </p>
       <div className="hero-buttons">
-        <Link className="hero-btn hero-btn--primary" to="/docs/getting-started/build">
-          Get Started
+        <Link className="hero-btn hero-btn--primary" to="/docs/getting-started/mining">
+          Start Mining
         </Link>
-        <Link className="hero-btn hero-btn--secondary" href="https://github.com/qtmcoin/qtmcoin">
-          GitHub →
+        <Link className="hero-btn hero-btn--secondary" href="https://github.com/qtmcoin/qtmcoin-wallet">
+          Download Wallet
         </Link>
       </div>
+      <a href="#subscribe" className="hero-stay-updated">Stay updated →</a>
     </div>
   );
 }
@@ -124,6 +125,68 @@ function WhySection() {
             <p className="why-card-desc">{r.desc}</p>
           </div>
         ))}
+      </div>
+    </div>
+  );
+}
+
+function Subscribe() {
+  const [email, setEmail] = React.useState('');
+  const [status, setStatus] = React.useState('idle');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!email || status === 'sending') return;
+    setStatus('sending');
+    try {
+      const res = await fetch('https://www.qtmcoin.com/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      if (!res.ok) throw new Error();
+      setStatus('ok');
+      setEmail('');
+    } catch {
+      setStatus('error');
+      setTimeout(() => setStatus('idle'), 3000);
+    }
+  };
+
+  return (
+    <div className="subscribe-section" id="subscribe">
+      <div className="subscribe-inner">
+        <div className="subscribe-label">Stay Updated</div>
+        <h2 className="subscribe-title">Don't miss the genesis block</h2>
+        <p className="subscribe-desc">
+          Subscribe to get notified about mainnet launch, mining updates, and project milestones.
+        </p>
+        <form className="subscribe-form" onSubmit={handleSubmit}>
+          <div className="subscribe-input-wrap">
+            <input
+              type="email"
+              required
+              placeholder="your@email.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              disabled={status === 'sending' || status === 'ok'}
+              className="subscribe-input"
+            />
+            <button
+              type="submit"
+              disabled={status === 'sending' || status === 'ok'}
+              className="subscribe-btn"
+            >
+              {status === 'sending' ? '...' : status === 'ok' ? 'Subscribed' : status === 'error' ? 'Retry' : 'Subscribe'}
+            </button>
+          </div>
+          {status === 'ok' && (
+            <p className="subscribe-success">Thank you for subscribing. We'll keep you posted.</p>
+          )}
+          {status === 'error' && (
+            <p className="subscribe-error">Something went wrong. Please try again.</p>
+          )}
+        </form>
       </div>
     </div>
   );
@@ -217,6 +280,7 @@ export default function Home() {
       <Hero />
       <Highlights />
       <WhySection />
+      <Subscribe />
       <Features />
       <QuickStart />
     </Layout>
