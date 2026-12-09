@@ -25,7 +25,7 @@ qtmcoin is a peer-to-peer cryptocurrency secured entirely by hash-based cryptogr
 git clone https://github.com/qtmcoin/qtmcoin.git
 cd qtmcoin
 cargo build --release
-./target/release/qtmcoin-node --dev
+./target/release/qtmcoin-node --dev --base-path ./qtmcoin-data
 ```
 
 ## Next Steps
