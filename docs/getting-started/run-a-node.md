@@ -7,13 +7,16 @@ title: Run a Node
 
 ## Development Mode
 
-Start a single-node development chain with temporary storage:
+Start a single-node development chain. Chain data is stored in `./qtmcoin-data`:
 
 ```bash
-./target/release/qtmcoin-node --dev
+./target/release/qtmcoin-node --dev --base-path ./qtmcoin-data
 ```
 
-This runs a local chain that resets on restart. Useful for testing.
+This runs a local development chain whose blocks, transfers and balances are kept across restarts.
+
+> Always pass `--base-path`. `--dev` on its own implies `--tmp`, which deletes the whole chain every time the node
+> stops. To start over deliberately, stop the node and delete the `qtmcoin-data` directory.
 
 ## Mainnet
 

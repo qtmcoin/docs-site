@@ -217,7 +217,7 @@ function QuickStart() {
   const commands = `git clone https://github.com/qtmcoin/qtmcoin.git
 cd qtmcoin
 cargo build --release
-./target/release/qtmcoin-node --dev`;
+./target/release/qtmcoin-node --dev --base-path ./qtmcoin-data`;
 
   const [copied, setCopied] = React.useState(false);
 
@@ -254,7 +254,7 @@ cargo build --release
             {'    '}Finished `release` profile
           </div>
           <div className="quickstart-line" style={{marginTop: '8px'}}>
-            $ ./target/release/qtmcoin-node --dev
+            $ ./target/release/qtmcoin-node --dev --base-path ./qtmcoin-data
           </div>
           <div className="quickstart-line--dim">
             {'   '}Initializing genesis block...

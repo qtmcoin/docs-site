@@ -14,7 +14,7 @@ qtmcoin uses CPU mining. No GPU, no ASIC, no special hardware required. Any mode
 Start mining on your local node:
 
 ```bash
-./target/release/qtmcoin-node --dev --mining --threads 4
+./target/release/qtmcoin-node --dev --base-path ./qtmcoin-data --mine --mining-threads 4
 ```
 
 Replace `4` with the number of CPU cores you want to dedicate to mining.
@@ -23,8 +23,8 @@ Replace `4` with the number of CPU cores you want to dedicate to mining.
 
 | Flag | Description |
 |---|---|
-| `--mining` | Enable mining |
-| `--threads <n>` | Number of mining threads |
+| `--mine` | Enable mining |
+| `--mining-threads <n>` | Number of mining threads |
 | `--coinbase <address>` | Address to receive mining rewards |
 
 ## Hardware Recommendations
@@ -38,6 +38,6 @@ Mining performance scales approximately linearly with the number of CPU cores al
 ## Tips
 
 - Run your own full node before mining to reduce latency
-- Use `--threads` to leave some CPU capacity for the node itself
+- Use `--mining-threads` to leave some CPU capacity for the node itself
 - Monitor your node's sync status before starting to mine
 - Mining on a laptop is possible but watch thermals
